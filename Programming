@@ -1,0 +1,332 @@
+import java.util.Scanner;
+import java.util.Random;
+public class MyProgram {
+    public static void main(String[] args) throws InterruptedException{
+     
+     Scanner scanner = new Scanner(System.in);
+     Random random = new Random();
+     int[] cards;
+     int[] cards1 = new int[10];
+     int[] cards2 = new int[10];
+     int[] cards3 = new int[10];
+     int total = 0;
+   int total2 = 0;
+   int total3 = 0;
+  int total4 = 0;
+     int players;
+    int round = 2;
+    double budget = 1000.0;
+    double bet = budget;
+    Boolean playing = true;
+     Boolean tot = true;
+    Boolean tot2 = true;
+    Boolean tot3 = true;
+    Boolean tot4 = true;
+     
+     String stayOrLeave;
+     String Keepplaying = "stay";
+     
+      System.out.println("*************************************");
+      System.out.println("How many people will be playing? ");
+      System.out.println("*************************************");
+     do{
+      while(true) {
+      if(scanner.hasNextInt()){
+       players = scanner.nextInt();
+       break;
+      }
+      else{System.out.println("*************************************");
+       System.out.println("Please type in a number from 2-4");
+       System.out.println("*************************************");
+     scanner.next();
+      }
+      }
+      if(players <= 1 || players >= 5){
+       System.out.println("*************************************");
+       System.out.println("Please type in a number from 2-4");
+       System.out.println("*************************************");
+      }
+     }while(players <= 1 || players >= 5);
+     cards = new int[10];
+     
+   
+
+     
+   
+     
+     
+     
+     do{
+          round = 2;
+           System.out.println("*************************************");
+     System.out.println("Budget:"+budget);
+     System.out.println("The dealer will now give you your cards");
+     System.out.println("*************************************");
+     Thread.sleep(2000);
+          for(int i = 0; i<cards.length; i++){
+      cards[i] = randomizer();
+      cards1[i] = randomizer();
+      cards2[i] = randomizer();
+      cards3[i] = randomizer();
+     }
+     
+   System.out.println("*************************************");
+     System.out.println("These are your cards:");
+   System.out.println("1. "+yourCards(cards[0]));
+     System.out.println("2. "+yourCards(cards[1]));
+         
+          System.out.println("How much will you bet?:");
+           do{
+     do{
+      if(scanner.hasNextDouble()){
+           bet = scanner.nextDouble();
+           break;
+      } else{System.out.println("Please type a realistic bet");
+          scanner.next();
+      }
+   
+     }while(true);
+     if(bet<0 || bet>budget){System.out.println("Please choose a realistic number >:(");}
+      }while(bet>budget || bet<0);
+      System.out.println("Bet Placed :)");
+     Thread.sleep(2000);
+     
+     
+     do{
+   
+         
+         
+     while (true) {
+      System.out.println("*************************************");
+     System.out.println("Would you like to hit or leave?");
+     System.out.println("*************************************");
+    stayOrLeave = scanner.nextLine();
+
+    if (stayOrLeave.equalsIgnoreCase("hit") ||
+        stayOrLeave.equalsIgnoreCase("leave")) {
+        break;
+    } else {
+     System.out.println("*************************************");
+        System.out.println("Please type hit or leave");
+     System.out.println("*************************************");
+    }
+}
+
+   
+     if(stayOrLeave.equalsIgnoreCase("hit")){
+      round = round+1;
+      System.out.println("*************************************");
+      System.out.println("Your new cards now are:");
+      total = 0;
+    total2 = 0;
+   total3 = 0;
+  total4 = 0;
+      for(int j=0; j<round; j++){
+      System.out.println(yourCards(cards[j]));
+       total= total + cards[j];}
+      System.out.println("Your total is " + total);
+      System.out.println("*************************************");
+      Thread.sleep(2000);
+      if(total > 21){
+       System.out.println("You've lost buddy :(");
+       budget = budget-(bet);
+       break;}
+      else if(total==21){
+       System.out.println("You've won!! :)");
+        budget = budget+(bet*2);
+      break;
+      }
+     }
+     
+     
+     
+     
+     if(stayOrLeave.equalsIgnoreCase("leave")){
+      System.out.println("*************************************");
+      System.out.println("Here are the rest of the players' cards");
+      for(int j = 1; j<players+1; j++){
+       System.out.println("Player"+j+":");
+      for(int i = 0; i<round; i++){
+       if(j==1){
+        System.out.println(yourCards(cards[i]));
+        total= total + cards[i];
+       }
+       if(j==2){
+        System.out.println(yourCards(cards1[i]));
+        total2= total2 + cards1[i];
+       }
+       if(j==3){
+        System.out.println(yourCards(cards2[i]));
+        total3= total3 + cards2[i];
+       }
+       
+       if(j==4){
+        System.out.println(yourCards(cards3[i]));
+        total4= total4 + cards3[i];
+       }
+       
+      }}
+      System.out.println("*************************************");
+     
+      if(players== 2){
+     /*     if(total2>21 || total2<total){tot2 = false;}
+           if(total>21 || total<total2){tot = false;}
+             if(tot2 = false &&totalse){ 
+                 if(total<total2){}
+                 
+             }
+          if(tot2 = false & tot=true){  System.out.println("Looks like you won!");
+       budget = budget+(bet*2);}
+      }
+          
+          */
+          
+      if(total <22 && total>total2){
+       Thread.sleep(2000);
+       System.out.println("Looks like you won!");
+       budget = budget+(bet*2);
+      }
+      else if(total>21 || total<22 && total<total2){
+       Thread.sleep(2000);
+       System.out.println("Looks like you lost!");
+         budget = budget-(bet);
+      }
+       else if(total <= 21 && total2 > 21){
+       System.out.println("You won!");
+            budget = budget+(bet*2);
+       }
+      else if(total == 21 && total2 != 21){
+       System.out.println("You won!");
+        budget = budget+(bet*2);
+      }
+      else{
+       System.out.println("You lost :(");
+     budget = budget-(bet);
+      }
+      System.out.println("*************************************");
+     }
+     
+      if(players== 3){
+      if(total <22 && total>total2 && total>total3){
+       Thread.sleep(2000);
+       System.out.println("Looks like you won!");
+        budget = budget+(bet*2);
+      }
+      else if(total<22 && total<total2 && total<total3){
+       Thread.sleep(2000);
+       System.out.println("Looks like you lost!");
+     budget = budget-(bet);
+      }
+      else if(total>21){
+       Thread.sleep(2000);
+       System.out.println("You LOST!");
+     budget = budget-(bet);
+      }
+       else if(total <= 21 && total2 > 21 && total3 > 21){
+       System.out.println("You won!");
+            budget = budget+(bet*2);
+       }
+      else if(total == 21 && total2 != 21 && total3 != 21){
+       System.out.println("You won!");
+        budget = budget+(bet*2);
+      }
+       else if(total >total2 && total3>21 || total>total3 && total2>21){
+       System.out.println("You won!");
+        budget = budget+(bet*2);
+      }
+      else{
+       System.out.println("You lost :(");
+        budget = budget-(bet);
+      }
+      System.out.println("*************************************");
+     }
+     
+      if(players== 4){
+      if(total <22 && total>total2 && total>total3 && total>total4){
+       Thread.sleep(2000);
+       System.out.println("Looks like you won!");
+        budget = budget+(bet*2);
+      }
+      else if(total>21 || total>22 && total<total2 && total<total3 && total<total4){
+       Thread.sleep(2000);
+       System.out.println("Looks like you lost!");
+       budget = budget-(bet);
+      }
+      else if(total == 21 && total2 != 21 && total3 != 21 && total4 != 21){
+       System.out.println("You won!");
+        budget = budget+(bet*2);
+      }
+       
+         else if(total <= 21 && total2 > 21 && total3 > 21 && total4 > 21){
+       System.out.println("You won!");
+              budget = budget+(bet*2);
+         }
+       
+       else if(total >total2 && total>total4 && total3>21 || total>total4 && total>total3 && total2>21 || total>total3 && total>total2 && total4>21){
+       System.out.println("You won!");
+        budget = budget+(bet*2);}
+       
+      else{
+       System.out.println("You lost :(");
+        budget = budget-(bet);
+      }
+      System.out.println("*************************************");
+     }
+      break;
+     }
+       }while(true);
+     if(budget == 0){System.out.println("You lost your money brokie >:)");
+         break;
+     }
+       System.out.println("Budget:"+budget);
+        while (true) {
+      System.out.println("*************************************");
+     System.out.println("Would you like to stay or cashout?");
+     System.out.println("*************************************");
+    stayOrLeave = scanner.nextLine();
+
+    if (Keepplaying.equalsIgnoreCase("stay") ||
+        Keepplaying.equalsIgnoreCase("cashout")) {
+        break;
+    } else {
+     System.out.println("*************************************");
+        System.out.println("Please type stay or cashout");
+     System.out.println("*************************************");
+    }
+}
+
+     }while(Keepplaying.equalsIgnoreCase("stay"));
+      System.out.println("You left with: "+ budget);
+     scanner.close();
+    }
+
+
+
+
+
+ static int randomizer(){
+  Random random = new Random();
+  int card;
+ card = random.nextInt(11) + 1;
+  return card;
+ }
+
+ static String yourCards(int urCard){
+  String result;
+  switch(urCard){
+  case 1 -> result = "You have a one";
+  case 2 -> result = "You have a two";
+  case 3 -> result = "You have a three";
+  case 4 -> result = "You have a four";
+  case 5 -> result = "You have a five";
+  case 6 -> result = "You have a six";
+  case 7-> result = "You have a seven";
+  case 8 -> result = "You have an eight";
+  case 9 -> result = "You have a nine";
+  case 10 -> result = "You have a ten";
+  default -> result = "You have an Ace";
+  }
+  return result;
+ }
+
+}
